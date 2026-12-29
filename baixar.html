@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aurora Pública 1.52</title>
+<style>body{font:18px system-ui;background:#101626;color:#ebefff;margin:10vh auto;max-width:32rem;padding:20px}button,a{display:block;border:none;background:#99efd4;color:#0d2037;font:inherit;padding:16px;border-radius:12px;margin:14px 0;cursor:pointer}button:disabled{opacity:.5}a[hidden]{display:none}</style>
+<h1>Aurora Pública 1.52</h1><p>Escolha o arquivo. Após baixar as partes do GitHub e verificar a integridade, toque em Salvar.</p>
+<button>APK para Android · 33 MB</button><button>Código-fonte · 34 MB</button><p role="status"></p><a hidden>Salvar</a>
+<script>
+const buttons=document.querySelectorAll('button'),statusText=document.querySelector('[role]'),link=document.querySelector('a');
+const files=[["726fc3858d00fe5d623c3491f19abb4631a26e2a84e6aa19bd2e1c6f608cc963","LumioseAurora-Publica-v1.52.apk"],["5d22171fc937022c08c78bbcf7995cc062cc70e45bca4b6ff12370999dcda0e0","Aurora-Publica-v1.52-fonte.zip"]];
+buttons.forEach((button,i)=>button.onclick=async()=>{
+buttons.forEach(b=>b.disabled=true);link.hidden=true;if(link.href)URL.revokeObjectURL(link.href);
+try{
+ const [hash,name]=files[i],chunks=[];
+ for(let j=0;j<7+i;j++){
+ statusText.textContent='Baixando parte '+(j+1)+' de '+(7+i);
+ const res=await fetch('https://raw.githubusercontent.com/G4BRIEL175/Lumiose-Aurora/main/parts/'+(i?'src':'apk')+'.0'+j,{credentials:'omit'});
+ if(!res.ok)throw Error('GitHub '+res.status);
+ chunks.push(await res.arrayBuffer());
+ }
+ const data=new Blob(chunks,{type:i?'application/zip':'application/vnd.android.package-archive'});
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await data.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+ if(sha!==hash)throw Error('Arquivo incompleto ou alterado');
+ link.href=URL.createObjectURL(data);link.download=name;link.hidden=false;statusText.textContent='SHA-256 confirmado. '+name;
+}catch(e){statusText.textContent='Falha ao baixar ou verificar. Abra o HTML no Chrome ou use montar.py. '+e.message}finally{buttons.forEach(b=>b.disabled=false)}
+})
+</script></html>
