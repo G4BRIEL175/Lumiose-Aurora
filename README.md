@@ -1,4 +1,4 @@
-# Lumiose Aurora Pública 1.52
+# Lumiose Aurora Pública 1.53
 
 Projeto independente para executar Pokémon Legends Z-A no Android, derivado de [Lumiose Native](https://github.com/simipoB/Lumiose-Native-Android). Requer os arquivos do próprio jogador. O jogo e as chaves não acompanham o aplicativo.
 
@@ -9,6 +9,14 @@ Projeto independente para executar Pokémon Legends Z-A no Android, derivado de 
 Use um aparelho ARM64 com Vulkan. Recomendamos Android 12 ou superior. Embora o instalador aceite Android 8 ou superior, as bibliotecas nativas podem falhar em versões anteriores ao Android 12. A validação desta edição em aparelho físico ainda está pendente.
 
 A edição pública usa o pacote `com.nxnative.pokemonlegendsza.aurora.publica` e tem armazenamento próprio. Exporte uma cópia da sua partida antes de importar ou editar dados.
+
+## O que mudou na 1.53
+
+No renderizador nativo, a resolução automática usa o tempo de GPU de quadros concluídos. Em sobrecarga contínua, ela pode reagir após 15 medições, em vez de 60. A escala fixa continua disponível. A mudança foi testada com dados simulados. O ganho de FPS em aparelhos reais ainda precisa ser medido.
+
+Para comparar, use o mesmo trajeto, resolução automática, meta de 30 FPS e geração de quadros desligada. Consulte `notas.md` e `teste.c` no ZIP de fontes.
+
+[Arquivos e instruções da versão 1.52](https://github.com/G4BRIEL175/Lumiose-Aurora/tree/f707afeaf3b62299ed4c3ebd6b515c44ab88ac2b) · [Assistente da 1.52](baixar-1.52.html)
 
 ## Recursos
 

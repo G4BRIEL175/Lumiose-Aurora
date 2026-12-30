@@ -1,17 +1,17 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aurora Pública 1.52</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aurora Pública 1.53</title>
 <style>body{font:18px system-ui;background:#101626;color:#ebefff;margin:10vh auto;max-width:32rem;padding:20px}button,a{display:block;border:none;background:#99efd4;color:#0d2037;font:inherit;padding:16px;border-radius:12px;margin:14px 0;cursor:pointer}button:disabled{opacity:.5}a[hidden]{display:none}</style>
-<h1>Aurora Pública 1.52</h1><p>Escolha o arquivo. Após baixar as partes do GitHub e verificar a integridade, toque em Salvar.</p>
+<h1>Aurora Pública 1.53</h1><p>Escolha o arquivo. Após baixar as partes do GitHub e verificar a integridade, toque em Salvar.</p>
 <button>APK para Android · 33 MB</button><button>Código-fonte · 34 MB</button><p role="status"></p><a hidden>Salvar</a>
 <script>
 const buttons=document.querySelectorAll('button'),statusText=document.querySelector('[role]'),link=document.querySelector('a');
-const files=[["726fc3858d00fe5d623c3491f19abb4631a26e2a84e6aa19bd2e1c6f608cc963","LumioseAurora-Publica-v1.52.apk"],["5d22171fc937022c08c78bbcf7995cc062cc70e45bca4b6ff12370999dcda0e0","Aurora-Publica-v1.52-fonte.zip"]];
+const files=[["b0aeae4a048d85bdff7c0cbf4459162115e43b6deff0b63c89ef19e1e2d3739f","LumioseAurora-Publica-v1.53.apk"],["a5ddf577387ea0342e3aa3016b1ef48371030a5190f2240c40359196efbb2f04","Aurora-Publica-v1.53-fonte.zip"]];
 buttons.forEach((button,i)=>button.onclick=async()=>{
 buttons.forEach(b=>b.disabled=true);link.hidden=true;if(link.href)URL.revokeObjectURL(link.href);
 try{
  const [hash,name]=files[i],chunks=[];
  for(let j=0;j<7+i;j++){
  statusText.textContent='Baixando parte '+(j+1)+' de '+(7+i);
- const res=await fetch('https://raw.githubusercontent.com/G4BRIEL175/Lumiose-Aurora/main/parts/'+(i?'src':'apk')+'.0'+j,{credentials:'omit'});
+ const res=await fetch('https://raw.githubusercontent.com/G4BRIEL175/Lumiose-Aurora/main/v1.53/parts/'+(i?'src':'apk')+'.0'+j,{credentials:'omit'});
  if(!res.ok)throw Error('GitHub '+res.status);
  chunks.push(await res.arrayBuffer());
  }
